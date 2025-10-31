@@ -40,19 +40,13 @@ class BaseAgent:
     5. Position and configuration management
     """
     
-    # Default NASDAQ 100 stock symbols
+    # Default IMOEX stock symbols (Moscow Exchange Index)
     DEFAULT_STOCK_SYMBOLS = [
-        "NVDA", "MSFT", "AAPL", "GOOG", "GOOGL", "AMZN", "META", "AVGO", "TSLA",
-        "NFLX", "PLTR", "COST", "ASML", "AMD", "CSCO", "AZN", "TMUS", "MU", "LIN",
-        "PEP", "SHOP", "APP", "INTU", "AMAT", "LRCX", "PDD", "QCOM", "ARM", "INTC",
-        "BKNG", "AMGN", "TXN", "ISRG", "GILD", "KLAC", "PANW", "ADBE", "HON",
-        "CRWD", "CEG", "ADI", "ADP", "DASH", "CMCSA", "VRTX", "MELI", "SBUX",
-        "CDNS", "ORLY", "SNPS", "MSTR", "MDLZ", "ABNB", "MRVL", "CTAS", "TRI",
-        "MAR", "MNST", "CSX", "ADSK", "PYPL", "FTNT", "AEP", "WDAY", "REGN", "ROP",
-        "NXPI", "DDOG", "AXON", "ROST", "IDXX", "EA", "PCAR", "FAST", "EXC", "TTWO",
-        "XEL", "ZS", "PAYX", "WBD", "BKR", "CPRT", "CCEP", "FANG", "TEAM", "CHTR",
-        "KDP", "MCHP", "GEHC", "VRSK", "CTSH", "CSGP", "KHC", "ODFL", "DXCM", "TTD",
-        "ON", "BIIB", "LULU", "CDW", "GFS"
+        "SBER", "GAZP", "LKOH", "GMKN", "NVTK", "SBERP", "ROSN", "TATN",
+        "MGNT", "SNGS", "ALRS", "VTBR", "MOEX", "PLZL", "MTSS", "NLMK",
+        "PHOR", "CHMF", "RUAL", "IRAO", "FEES", "AFKS", "HYDR", "TRNFP",
+        "AFLT", "PIKK", "CBOM", "OZON", "FIXP", "SMLT", "BELU", "MAGN",
+        "RNFT", "UPRO", "SGZH", "SIBN", "TRMK", "TATNP", "MVID"
     ]
     
     def __init__(

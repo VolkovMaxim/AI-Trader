@@ -13,18 +13,13 @@ sys.path.insert(0, project_root)
 from tools.price_tools import get_yesterday_date, get_open_prices, get_yesterday_open_and_close_price, get_today_init_position, get_yesterday_profit
 from tools.general_tools import get_config_value
 
-all_nasdaq_100_symbols = [
-    "NVDA", "MSFT", "AAPL", "GOOG", "GOOGL", "AMZN", "META", "AVGO", "TSLA",
-    "NFLX", "PLTR", "COST", "ASML", "AMD", "CSCO", "AZN", "TMUS", "MU", "LIN",
-    "PEP", "SHOP", "APP", "INTU", "AMAT", "LRCX", "PDD", "QCOM", "ARM", "INTC",
-    "BKNG", "AMGN", "TXN", "ISRG", "GILD", "KLAC", "PANW", "ADBE", "HON",
-    "CRWD", "CEG", "ADI", "ADP", "DASH", "CMCSA", "VRTX", "MELI", "SBUX",
-    "CDNS", "ORLY", "SNPS", "MSTR", "MDLZ", "ABNB", "MRVL", "CTAS", "TRI",
-    "MAR", "MNST", "CSX", "ADSK", "PYPL", "FTNT", "AEP", "WDAY", "REGN", "ROP",
-    "NXPI", "DDOG", "AXON", "ROST", "IDXX", "EA", "PCAR", "FAST", "EXC", "TTWO",
-    "XEL", "ZS", "PAYX", "WBD", "BKR", "CPRT", "CCEP", "FANG", "TEAM", "CHTR",
-    "KDP", "MCHP", "GEHC", "VRSK", "CTSH", "CSGP", "KHC", "ODFL", "DXCM", "TTD",
-    "ON", "BIIB", "LULU", "CDW", "GFS"
+# IMOEX Index constituents (Moscow Exchange)
+all_imoex_symbols = [
+    "SBER", "GAZP", "LKOH", "GMKN", "NVTK", "SBERP", "ROSN", "TATN",
+    "MGNT", "SNGS", "ALRS", "VTBR", "MOEX", "PLZL", "MTSS", "NLMK",
+    "PHOR", "CHMF", "RUAL", "IRAO", "FEES", "AFKS", "HYDR", "TRNFP",
+    "AFLT", "PIKK", "CBOM", "OZON", "FIXP", "SMLT", "BELU", "MAGN",
+    "RNFT", "UPRO", "SGZH", "SIBN", "TRMK", "TATNP", "MVID"
 ]
 
 STOP_SIGNAL = "<FINISH_SIGNAL>"
@@ -69,8 +64,8 @@ def get_agent_system_prompt(today_date: str, signature: str) -> str:
     print(f"signature: {signature}")
     print(f"today_date: {today_date}")
     # Get yesterday's buy and sell prices
-    yesterday_buy_prices, yesterday_sell_prices = get_yesterday_open_and_close_price(today_date, all_nasdaq_100_symbols)
-    today_buy_price = get_open_prices(today_date, all_nasdaq_100_symbols)
+    yesterday_buy_prices, yesterday_sell_prices = get_yesterday_open_and_close_price(today_date, all_imoex_symbols)
+    today_buy_price = get_open_prices(today_date, all_imoex_symbols)
     today_init_position = get_today_init_position(today_date, signature)
     yesterday_profit = get_yesterday_profit(today_date, yesterday_buy_prices, yesterday_sell_prices, today_init_position)
     return agent_system_prompt.format(

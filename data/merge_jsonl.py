@@ -3,18 +3,13 @@ import os
 import glob
 
 
-all_nasdaq_100_symbols = [
-    "NVDA", "MSFT", "AAPL", "GOOG", "GOOGL", "AMZN", "META", "AVGO", "TSLA",
-    "NFLX", "PLTR", "COST", "ASML", "AMD", "CSCO", "AZN", "TMUS", "MU", "LIN",
-    "PEP", "SHOP", "APP", "INTU", "AMAT", "LRCX", "PDD", "QCOM", "ARM", "INTC",
-    "BKNG", "AMGN", "TXN", "ISRG", "GILD", "KLAC", "PANW", "ADBE", "HON",
-    "CRWD", "CEG", "ADI", "ADP", "DASH", "CMCSA", "VRTX", "MELI", "SBUX",
-    "CDNS", "ORLY", "SNPS", "MSTR", "MDLZ", "ABNB", "MRVL", "CTAS", "TRI",
-    "MAR", "MNST", "CSX", "ADSK", "PYPL", "FTNT", "AEP", "WDAY", "REGN", "ROP",
-    "NXPI", "DDOG", "AXON", "ROST", "IDXX", "EA", "PCAR", "FAST", "EXC", "TTWO",
-    "XEL", "ZS", "PAYX", "WBD", "BKR", "CPRT", "CCEP", "FANG", "TEAM", "CHTR",
-    "KDP", "MCHP", "GEHC", "VRSK", "CTSH", "CSGP", "KHC", "ODFL", "DXCM", "TTD",
-    "ON", "BIIB", "LULU", "CDW", "GFS"
+# IMOEX Index constituents (Moscow Exchange)
+all_imoex_symbols = [
+    "SBER", "GAZP", "LKOH", "GMKN", "NVTK", "SBERP", "ROSN", "TATN",
+    "MGNT", "SNGS", "ALRS", "VTBR", "MOEX", "PLZL", "MTSS", "NLMK",
+    "PHOR", "CHMF", "RUAL", "IRAO", "FEES", "AFKS", "HYDR", "TRNFP",
+    "AFLT", "PIKK", "CBOM", "OZON", "FIXP", "SMLT", "BELU", "MAGN",
+    "RNFT", "UPRO", "SGZH", "SIBN", "TRMK", "TATNP", "MVID"
 ]
 
 # 合并所有以 daily_price 开头的 json，逐文件一行写入 merged.jsonl
@@ -27,8 +22,8 @@ output_file = os.path.join(current_dir, 'merged.jsonl')
 with open(output_file, 'w', encoding='utf-8') as fout:
     for fp in files:
         basename = os.path.basename(fp)
-        # 仅当文件名包含任一纳指100成分符号时才写入
-        if not any(symbol in basename for symbol in all_nasdaq_100_symbols):
+        # 仅当文件名包含任一IMOEX成分符号时才写入
+        if not any(symbol in basename for symbol in all_imoex_symbols):
             continue
         with open(fp, 'r', encoding='utf-8') as f:
             data = json.load(f)

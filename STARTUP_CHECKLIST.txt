@@ -1,0 +1,187 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║             🚀 AI-TRADER STARTUP CHECKLIST 🚀                ║
+║                   (MOEX Edition)                             ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+Follow these steps in order to start trading:
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 1: VERIFY PREREQUISITES                                │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Python 3.10+ installed
+      Check: python --version
+  
+  [ ] In project directory
+      Check: pwd
+      Should show: .../AI-Trader/Ps3kL
+  
+  [ ] Dependencies installed
+      Run: pip install -r requirements.txt
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 2: SET UP API KEYS                                     │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Create .env file in project root
+      Run: nano .env
+  
+  [ ] Add at minimum:
+      OPENAI_API_KEY=sk-your-key-here
+      RUNTIME_ENV_PATH=./runtime_env.json
+      AGENT_MAX_STEP=30
+  
+  [ ] Save and close
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 3: VERIFY DATA FILES                                   │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Check if MOEX data exists
+      Run: ls data/daily_prices_SBER.json
+      Run: ls data/merged.jsonl
+  
+  [ ] If missing, fetch data:
+      cd data
+      python get_daily_price_moex.py
+      python merge_jsonl.py
+      cd ..
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 4: RUN INTEGRATION TEST                                │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Test the setup
+      Run: python test_moex_integration.py
+  
+  [ ] Verify output shows:
+      "✅ ALL TESTS PASSED"
+  
+  [ ] Fix any errors before continuing
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 5: CONFIGURE TRADING SETTINGS                          │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Edit config file
+      Run: nano configs/default_config.json
+  
+  [ ] Verify date range: 2025-10-01 to 2025-10-30
+  
+  [ ] Enable desired AI model (set "enabled": true)
+  
+  [ ] Save and close
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 6: START MCP SERVICES (Terminal 1)                     │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Open first terminal window
+  
+  [ ] Start services:
+      cd agent_tools
+      python start_mcp_services.py
+  
+  [ ] Verify you see 4 services running:
+      ✓ Math service (port 8000)
+      ✓ Search service (port 8001)
+      ✓ Trade service (port 8002)
+      ✓ GetPrice service (port 8003)
+  
+  [ ] LEAVE THIS TERMINAL RUNNING!
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 7: RUN AI TRADING (Terminal 2)                         │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Open second terminal window
+  
+  [ ] Navigate to project root
+      cd /Users/mavolkov/.cursor/worktrees/AI-Trader/Ps3kL
+  
+  [ ] Start trading:
+      python main.py configs/default_config.json
+  
+  [ ] Watch the AI make trading decisions!
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ STEP 8: MONITOR RESULTS                                     │
+└─────────────────────────────────────────────────────────────┘
+
+  [ ] Check position updates:
+      cat data/agent_data/gpt-5/position/position.jsonl
+  
+  [ ] View daily logs:
+      ls data/agent_data/gpt-5/log/
+  
+  [ ] See final results:
+      tail -1 data/agent_data/gpt-5/position/position.jsonl
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 QUICK START (If you've done this before):
+
+  Terminal 1:  cd agent_tools && python start_mcp_services.py
+  Terminal 2:  python main.py configs/default_config.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION:
+
+  START_HERE.md                  ← Complete guide with details
+  MOEX_INTEGRATION_SUMMARY.md    ← What changed overview
+  MOEX_MIGRATION_GUIDE.md        ← Technical details
+  MOEX_QUICK_START.md            ← Quick reference
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐛 COMMON ISSUES:
+
+  ❌ "Module not found"
+     → pip install -r requirements.txt
+  
+  ❌ "No OPENAI_API_KEY"
+     → Check .env file exists and has correct key
+  
+  ❌ "Connection refused"
+     → Make sure MCP services are running (Step 6)
+  
+  ❌ "No data for date"
+     → Check date range matches available data (2025-07-23 to 2025-10-30)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ SUCCESS INDICATORS:
+
+  You'll know it's working when you see:
+  
+  ✓ Services running on ports 8000-8003
+  ✓ AI starts analyzing market ("analyzing...")
+  ✓ Trades executed ("Buy 100 SBER...")
+  ✓ Files created in data/agent_data/
+  ✓ Position updates each day
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💰 AVAILABLE DATA:
+
+  • Stocks: 40 Russian companies (SBER, GAZP, LKOH, etc.)
+  • Period: 2025-07-23 to 2025-10-30 (72 trading days)
+  • Currency: Russian Rubles (RUB)
+  • Source: Moscow Exchange (MOEX)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 You're ready to trade Russian stocks with AI! Good luck! 🚀
+

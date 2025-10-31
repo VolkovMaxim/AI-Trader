@@ -13,19 +13,64 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 from tools.general_tools import get_config_value
 
-all_nasdaq_100_symbols = [
-    "NVDA", "MSFT", "AAPL", "GOOG", "GOOGL", "AMZN", "META", "AVGO", "TSLA",
-    "NFLX", "PLTR", "COST", "ASML", "AMD", "CSCO", "AZN", "TMUS", "MU", "LIN",
-    "PEP", "SHOP", "APP", "INTU", "AMAT", "LRCX", "PDD", "QCOM", "ARM", "INTC",
-    "BKNG", "AMGN", "TXN", "ISRG", "GILD", "KLAC", "PANW", "ADBE", "HON",
-    "CRWD", "CEG", "ADI", "ADP", "DASH", "CMCSA", "VRTX", "MELI", "SBUX",
-    "CDNS", "ORLY", "SNPS", "MSTR", "MDLZ", "ABNB", "MRVL", "CTAS", "TRI",
-    "MAR", "MNST", "CSX", "ADSK", "PYPL", "FTNT", "AEP", "WDAY", "REGN", "ROP",
-    "NXPI", "DDOG", "AXON", "ROST", "IDXX", "EA", "PCAR", "FAST", "EXC", "TTWO",
-    "XEL", "ZS", "PAYX", "WBD", "BKR", "CPRT", "CCEP", "FANG", "TEAM", "CHTR",
-    "KDP", "MCHP", "GEHC", "VRSK", "CTSH", "CSGP", "KHC", "ODFL", "DXCM", "TTD",
-    "ON", "BIIB", "LULU", "CDW", "GFS"
+# IMOEX Index constituents (Moscow Exchange)
+# These are the top liquid Russian stocks traded on MOEX
+all_imoex_symbols = [
+    "SBER",   # Sberbank
+    "GAZP",   # Gazprom
+    "LKOH",   # Lukoil
+    "GMKN",   # Norilsk Nickel
+    "NVTK",   # Novatek
+    "SBERP",  # Sberbank Preferred
+    "ROSN",   # Rosneft
+    "TATN",   # Tatneft
+    "MGNT",   # Magnit
+    "SNGS",   # Surgutneftegaz
+    "ALRS",   # Alrosa
+    "VTBR",   # VTB Bank
+    "MOEX",   # Moscow Exchange
+    "PLZL",   # Polyus
+    "MTSS",   # MTS
+    "NLMK",   # NLMK
+    "PHOR",   # PhosAgro
+    "CHMF",   # Severstal
+    "RUAL",   # Rusal
+    "IRAO",   # Inter RAO
+    "FEES",   # FGC UES
+    "AFKS",   # AFK Sistema
+    "HYDR",   # RusHydro
+    "TRNFP",  # Transneft Preferred
+    "AFLT",   # Aeroflot
+    "PIKK",   # PIK Group
+    "CBOM",   # Credit Bank of Moscow
+    "OZON",   # Ozon
+    "FIXP",   # Fix Price
+    "SMLT",   # Samolet
+    "BELU",   # Eurochem
+    "MAGN",   # MMK
+    "RNFT",   # RussNeft
+    "UPRO",   # Unipro
+    "SGZH",   # Segezha Group
+    "SIBN",   # Gazprom Neft
+    "TRMK",   # TMK
+    "TATNP",  # Tatneft Preferred
+    "MVID",   # M.video
 ]
+
+# Keep old NASDAQ-100 symbols for reference (commented out)
+# all_nasdaq_100_symbols = [
+#     "NVDA", "MSFT", "AAPL", "GOOG", "GOOGL", "AMZN", "META", "AVGO", "TSLA",
+#     "NFLX", "PLTR", "COST", "ASML", "AMD", "CSCO", "AZN", "TMUS", "MU", "LIN",
+#     "PEP", "SHOP", "APP", "INTU", "AMAT", "LRCX", "PDD", "QCOM", "ARM", "INTC",
+#     "BKNG", "AMGN", "TXN", "ISRG", "GILD", "KLAC", "PANW", "ADBE", "HON",
+#     "CRWD", "CEG", "ADI", "ADP", "DASH", "CMCSA", "VRTX", "MELI", "SBUX",
+#     "CDNS", "ORLY", "SNPS", "MSTR", "MDLZ", "ABNB", "MRVL", "CTAS", "TRI",
+#     "MAR", "MNST", "CSX", "ADSK", "PYPL", "FTNT", "AEP", "WDAY", "REGN", "ROP",
+#     "NXPI", "DDOG", "AXON", "ROST", "IDXX", "EA", "PCAR", "FAST", "EXC", "TTWO",
+#     "XEL", "ZS", "PAYX", "WBD", "BKR", "CPRT", "CCEP", "FANG", "TEAM", "CHTR",
+#     "KDP", "MCHP", "GEHC", "VRSK", "CTSH", "CSGP", "KHC", "ODFL", "DXCM", "TTD",
+#     "ON", "BIIB", "LULU", "CDW", "GFS"
+# ]
 
 def get_yesterday_date(today_date: str) -> str:
     """
